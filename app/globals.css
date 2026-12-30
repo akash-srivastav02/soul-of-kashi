@@ -60,3 +60,9 @@ img[data-nimg="fill"] {
     animation: none;
   }
 }
+
+/* Gold italic words in light heroes: a soft dark edge keeps them readable
+   where the hero photo still shows through the cream wash. */
+h1 .italic {
+  text-shadow: 0 1px 3px rgba(90, 45, 5, 0.45);
+}

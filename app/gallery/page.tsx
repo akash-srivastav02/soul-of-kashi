@@ -55,7 +55,7 @@ export default function Gallery() {
         <div className="absolute inset-0">
           <Image src="/images/gallery-hero-ghats-dawn.jpg" alt="The ghats of Varanasi at dawn, boats on the Ganges in golden light" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.9) 30%, rgba(255,248,236,0.65) 50%, rgba(255,248,236,0.45) 70%, rgba(255,248,236,0.35) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.96) 30%, rgba(255,248,236,0.88) 50%, rgba(255,248,236,0.6) 68%, rgba(255,248,236,0.25) 85%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>

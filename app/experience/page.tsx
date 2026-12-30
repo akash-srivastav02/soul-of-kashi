@@ -114,7 +114,7 @@ export default function Experience() {
         <div className="absolute inset-0">
           <Image src="/images/experience-hero.jpg" alt="Sunrise boat ride on the Ganga in Varanasi" fill priority sizes="100vw" className="object-cover object-[72%_center]" />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,231,0.55)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.75) 28%, rgba(255,248,231,0.35) 45%, rgba(255,248,231,0) 55%, rgba(255,248,231,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8E7 0%, rgba(255,248,231,0.95) 30%, rgba(255,248,231,0.85) 45%, rgba(255,248,231,0.55) 60%, rgba(255,248,231,0.2) 78%, rgba(255,248,231,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFF8E7] to-transparent" />
         </div>
         <div className="relative mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-4 py-12 sm:py-14 md:px-8">

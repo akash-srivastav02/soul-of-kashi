@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { feelings } from '@/data/feelings'
 import CountUp from '@/components/CountUp'
+import AartiTime from '@/components/AartiTime'
 
 const questions = [
   {
@@ -97,7 +98,7 @@ export default function Home() {
               <span>
                 <span className="block text-[13px] text-white/85">Next Aarti at</span>
                 <span className="block font-serif text-[16px] sm:text-[17px] leading-tight break-words">Dashashwamedh Ghat</span>
-                <span className="block text-[12px] text-white/80 mt-0.5">7:00 PM</span>
+                <span className="block text-[12px] text-white/80 mt-0.5"><AartiTime /></span>
               </span>
               <span className="text-[#F2A65A] group-hover:translate-x-1 transition" aria-hidden="true">→</span>
             </Link>

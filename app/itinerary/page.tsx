@@ -61,7 +61,7 @@ export default function Journeys() {
         <div className="absolute inset-0">
           <Image src="/images/journey-5day.jpg" alt="A journey along the Ganges in Varanasi at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.95) 30%, rgba(255,248,236,0.85) 45%, rgba(255,248,236,0.55) 60%, rgba(255,248,236,0.2) 78%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <style>{`@media (max-width: 639px){.journeys-hero{min-height:440px!important;padding-top:2rem!important;padding-bottom:2rem!important}}`}</style>

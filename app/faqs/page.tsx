@@ -56,7 +56,7 @@ export default function Faqs() {
         <div className="absolute inset-0">
           <Image src="/images/faqs-hero-ganges-dawn.jpg" alt="The Ganges at dawn, mist over the water and temple silhouettes on the far bank" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.95) 30%, rgba(255,248,236,0.85) 45%, rgba(255,248,236,0.55) 60%, rgba(255,248,236,0.2) 78%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>

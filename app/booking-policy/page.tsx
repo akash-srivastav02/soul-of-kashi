@@ -29,10 +29,10 @@ export default function BookingPolicy() {
         <div className="absolute inset-0">
           <Image src="/images/booking-hero-ganges-temple.jpg" alt="The Ganges at dawn with a temple silhouette on the far bank" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.75) 28%, rgba(255,248,236,0.35) 45%, rgba(255,248,236,0) 55%, rgba(255,248,236,0) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.95) 30%, rgba(255,248,236,0.85) 45%, rgba(255,248,236,0.55) 60%, rgba(255,248,236,0.2) 78%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
-        <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
+        <div className="relative mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1280, minHeight: 560 }}>
           <div className="flex flex-col justify-center min-w-0" style={{ maxWidth: 640 }}>
             <p className="text-[14px]" style={{ color: BODY }}>
               <Link href="/" className="hover:underline" style={{ color: GREEN }}>Home</Link>
@@ -47,7 +47,7 @@ export default function BookingPolicy() {
         </div>
       </section>
 
-      <section className="mx-auto px-3 sm:px-5 py-12 sm:py-14" style={{ maxWidth: 1400 }}>
+      <section className="mx-auto px-4 sm:px-6 lg:px-10 py-12 sm:py-14" style={{ maxWidth: 1280 }}>
         <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>— PLEASE READ BEFORE YOU BOOK —</p>
         <h2 className="font-serif text-center mt-2" style={{ color: GREEN, fontSize: 'clamp(28px, 3vw, 40px)', lineHeight: 1.1 }}>Our Policy <span className="italic" style={{ color: GOLD }}>at a Glance</span></h2>
         <p className="text-center mt-3 text-sm" style={{ color: BODY }}>Simple, transparent terms designed around your travel experience in Kashi.</p>

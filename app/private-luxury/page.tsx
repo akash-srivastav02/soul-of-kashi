@@ -31,7 +31,7 @@ const pillars = [
     alt: 'A luxury heritage hotel bedroom with a river view in Varanasi',
     icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-6 h-6" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18" strokeLinecap="round" strokeLinejoin="round" /><path d="M2 22h20" strokeLinecap="round" /><path d="M9 6h1M14 6h1M9 10h1M14 10h1M9 14h1M14 14h1" strokeLinecap="round" /><path d="M10 22v-4h4v4" strokeLinejoin="round" /></svg>),
     title: 'Premium Hotel',
-    desc: 'Handpicked 5-star stays on the ghats — Taj Ganges, Amaya\'s & boutique heritage palaces with river views.',
+    desc: 'Handpicked 5-star stays on the ghats — boutique heritage palaces with river views.',
     foot: '5-Star  •  River View  •  Breakfast Included',
   },
   {
@@ -124,7 +124,7 @@ export default function PrivateLuxury() {
         <div className="absolute inset-0">
           <Image src="/images/private-luxury-design-hero.jpg" alt="A black private car in front of a heritage palace hotel on the Varanasi ghats at golden hour" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '72% center' }} />
           <div className="absolute inset-0" style={{ backgroundColor: 'rgba(255,248,236,0.55)' }} />
-          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.9) 30%, rgba(255,248,236,0.65) 50%, rgba(255,248,236,0.45) 70%, rgba(255,248,236,0.35) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to right, #FFF8EC 0%, rgba(255,248,236,0.96) 30%, rgba(255,248,236,0.88) 50%, rgba(255,248,236,0.6) 68%, rgba(255,248,236,0.25) 85%, rgba(255,248,236,0) 100%)' }} />
           <div className="absolute inset-x-0 bottom-0" style={{ height: 96, background: 'linear-gradient(to top, #FFF8EC, transparent)' }} />
         </div>
         <div className="relative mx-auto px-3 sm:px-5 py-12 sm:py-14 flex flex-col justify-center" style={{ maxWidth: 1400, minHeight: 560 }}>
@@ -214,7 +214,7 @@ export default function PrivateLuxury() {
                     <li key={b} className="flex gap-2"><span className="font-bold" style={{ color: GOLD_DARK }} aria-hidden="true">✓</span><span>{b}</span></li>
                   ))}
                 </ul>
-                <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] border transition duration-300 hover:bg-[#0B3D2E] hover:text-white px-5 py-2.5 rounded-full font-semibold text-[14px]" style={{ borderColor: GREEN, color: GREEN }}>Select Standard</Link>
+                <Link href="/contact?journey=spiritual&tier=standard" className="mt-6 inline-flex justify-center items-center min-h-[48px] border transition duration-300 hover:bg-[#0B3D2E] hover:text-white px-5 py-2.5 rounded-full font-semibold text-[14px]" style={{ borderColor: GREEN, color: GREEN }}>Select Standard</Link>
               </article>
               <article className="relative rounded-2xl shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 pt-14 flex flex-col text-white" style={{ backgroundColor: GREEN, boxShadow: '0 14px 40px rgba(11,61,46,0.25)' }}>
                 <span className="absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-[12px] font-bold tracking-[0.16em] shadow" style={{ backgroundColor: GOLD, color: GREEN, whiteSpace: 'nowrap' }}>★ MOST POPULAR</span>
@@ -227,7 +227,7 @@ export default function PrivateLuxury() {
                     <li key={b} className="flex gap-2"><span className="font-bold" style={{ color: PALE }} aria-hidden="true">✓</span><span>{b}</span></li>
                   ))}
                 </ul>
-                <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Premium <span aria-hidden="true">→</span></Link>
+                <Link href="/contact?journey=spiritual&tier=premium" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Premium <span aria-hidden="true">→</span></Link>
               </article>
               <article className="bg-white rounded-2xl border-2 shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 p-6 flex flex-col" style={{ borderColor: GOLD }}>
                 <p className="text-center tracking-[0.28em] text-[12px] font-semibold" style={{ color: GOLD_DARK }}>LUXURY</p>
@@ -239,7 +239,7 @@ export default function PrivateLuxury() {
                     <li key={b} className="flex gap-2"><span className="font-bold" style={{ color: GOLD_DARK }} aria-hidden="true">✓</span><span>{b}</span></li>
                   ))}
                 </ul>
-                <Link href="/contact" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Luxury <span aria-hidden="true">→</span></Link>
+                <Link href="/contact?journey=spiritual&tier=luxury" className="mt-6 inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 px-5 py-2.5 rounded-full font-semibold text-[14px] shadow-lg" style={{ backgroundColor: GOLD, color: GREEN }}>Select Luxury <span aria-hidden="true">→</span></Link>
               </article>
             </div>
             <p className="text-center text-[12.5px] mt-5" style={{ color: MUTED }}>All tours include taxes, tolls &amp; driver allowance &nbsp;•&nbsp; Free cancellation 7 or more days before departure &nbsp;•&nbsp; Transparent pricing</p>
@@ -276,17 +276,17 @@ export default function PrivateLuxury() {
             <p className="mt-2 text-sm leading-relaxed" style={{ color: BODY }}>Tell us your dates and dreams — we will craft a private journey just for you.</p>
             <form
               className="mt-5"
-              onBlur={() => setTriedDates(true)}
+              noValidate
               onSubmit={(e) => {
                 e.preventDefault()
                 setTriedDates(true)
-                if (travelDates) router.push('/contact')
+                if (travelDates) router.push(`/contact?journey=spiritual&startDate=${travelDates}`)
               }}
             >
               <label htmlFor="travel-dates" className="block text-[13px] font-semibold" style={{ color: GREEN }}>Your travel dates</label>
-              <input id="travel-dates" name="travel-dates" type="date" required value={travelDates} onChange={(e) => setTravelDates(e.target.value)} className="mt-2 w-full min-h-[48px] bg-white border rounded-full px-5 text-[14px] outline-none" style={{ borderColor: '#E3D3B0', color: INK }} />
+              <input id="travel-dates" name="travel-dates" type="date" required min={new Date().toLocaleDateString('en-CA')} value={travelDates} onChange={(e) => setTravelDates(e.target.value)} className="mt-2 w-full min-h-[48px] bg-white border rounded-full px-5 text-[14px] outline-none" style={{ borderColor: '#E3D3B0', color: INK }} />
               {triedDates && !travelDates && (<p className="text-[12px] mt-1.5" style={{ color: '#C0392B' }}>Please choose your travel dates</p>)}
-              <button type="submit" disabled={!travelDates} className={travelDates ? 'mt-4 w-full inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 text-white rounded-full font-semibold text-[15px] shadow-lg' : 'mt-4 w-full inline-flex justify-center items-center min-h-[48px] text-white rounded-full font-semibold text-[15px] opacity-50 cursor-not-allowed'} style={{ backgroundColor: GREEN }}>Start Planning <span aria-hidden="true">→</span></button>
+              <button type="submit" className="mt-4 w-full inline-flex justify-center items-center min-h-[48px] transition duration-300 hover:brightness-110 text-white rounded-full font-semibold text-[15px] shadow-lg" style={{ backgroundColor: GREEN }}>Start Planning <span aria-hidden="true">→</span></button>
             </form>
             <p className="mt-3 text-center text-[12.5px]" style={{ color: MUTED }}>Response within 12 hours &nbsp;•&nbsp; No obligation to book</p>
           </div>

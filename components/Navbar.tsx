@@ -14,10 +14,6 @@ const links = [
 ]
 
 const moreLinks = [
-  { href: '/puja', label: 'Puja' },
-  { href: '/temples', label: 'Temples' },
-  { href: '/book-a-car', label: 'Book a Car' },
-  { href: '/rooms-suites', label: 'Rooms & Suites' },
   { href: '/gallery', label: 'Gallery' },
   { href: '/reviews', label: 'Guest Reviews' },
   { href: '/blog', label: 'Travel Blog' },
@@ -72,7 +68,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-7 text-[15px]">
+        <div className="hidden xl:flex items-center gap-7 text-[15px] whitespace-nowrap shrink-0">
           {links.map((l) => {
             const active = l.href === '/' ? pathname === '/' : pathname === l.href || pathname.startsWith(l.href + '/')
             return (
@@ -113,7 +109,7 @@ export default function Navbar() {
               More <span aria-hidden="true" style={{ fontSize: 11 }}>▾</span>
             </button>
             {moreOpen && (
-              <div className="absolute right-0 top-full mt-2 w-56 rounded-xl border border-[#e8dcc8] bg-[#FFF8EC] py-2 shadow-xl z-50">
+              <div className="absolute right-0 top-full w-56 rounded-xl border border-[#e8dcc8] bg-[#FFF8EC] py-2 shadow-xl z-50">
                 {moreLinks.map((l) => {
                   const active = pathname === l.href || pathname.startsWith(l.href + '/')
                   return (
@@ -132,13 +128,13 @@ export default function Navbar() {
             href="/contact"
             className={
               isHome
-                ? 'hidden lg:inline-flex items-center gap-2 bg-[#C9A24B] hover:brightness-110 transition text-[#0B3D2E] min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg shadow-black/20'
-                : 'hidden lg:inline-flex items-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition text-white min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg'
+                ? 'hidden xl:inline-flex items-center gap-2 bg-[#C9A24B] hover:brightness-110 transition text-[#0B3D2E] min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg shadow-black/20'
+                : 'hidden xl:inline-flex items-center gap-2 bg-[#0B3D2E] hover:brightness-110 transition text-white min-h-[48px] px-6 rounded-full font-semibold text-sm shadow-lg'
             }
           >
             Plan My Trip <span aria-hidden="true">→</span>
           </Link>
-          <button onClick={() => setOpen(!open)} className="lg:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
+          <button onClick={() => setOpen(!open)} className="xl:hidden min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center cursor-pointer" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open}>
             {open ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="w-6 h-6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             ) : (
@@ -149,7 +145,7 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div className="lg:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-4 sm:px-6 py-3 shadow-xl max-w-full">
+        <div className="xl:hidden bg-[#FFF8EC] text-[#2A1410] border-t border-[#e8dcc8] px-4 sm:px-6 py-3 shadow-xl max-w-full max-h-[calc(100dvh-88px)] overflow-y-auto">
           {links.map((l) => {
             const active = l.href === '/' ? pathname === '/' : pathname === l.href || pathname.startsWith(l.href + '/')
             return (

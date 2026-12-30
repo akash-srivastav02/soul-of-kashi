@@ -1,7 +1,7 @@
 'use client'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { submitEnquiry } from '@/lib/enquiry'
 
@@ -24,19 +24,51 @@ const rows: { label: string; value: string; sub: string; icon: ReactNode; href?:
   { label: 'We are here', value: 'Every day, 9 am – 8 pm IST', sub: 'We are here every day', icon: (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="w-5 h-5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>) },
 ]
 
+const PLAN_BY_KEY: Record<string, string> = {
+  discovery: 'Kashi Discovery — 2 Days, $149 / person',
+  spiritual: 'Kashi Spiritual Experience — 3 Days / 2 Nights, $179 / person',
+  'spiritual-standard': 'Kashi Spiritual Experience — Standard, 3 Days / 2 Nights, $179 / person',
+  'spiritual-premium': 'Kashi Spiritual Experience — Premium, 3 Days / 2 Nights, $279 / person',
+  'spiritual-luxury': 'Kashi Spiritual Experience — Luxury, 3 Days / 2 Nights, $449 / person',
+  sacred: 'Sacred Kashi — 4 Days, $229 / person',
+  sarnath: 'Kashi & Sarnath — 5 Days, $299 / person',
+  complete: 'Complete Spiritual Journey — 7 Days, $449 / person',
+  custom: 'Custom — tell us what you have in mind',
+}
+
 export default function Contact() {
   const [form, setForm] = useState({ name: '', country: '', whatsapp: '', startDate: '', endDate: '', travellers: '2 travellers', plan: 'Kashi Spiritual Experience — 3 Days / 2 Nights, $179 / person', notes: '' })
   const [tried, setTried] = useState(false)
   const [sent, setSent] = useState(false)
   const filled = (v: string) => v.trim() !== ''
+  const todayStr = () => new Date().toLocaleDateString('en-CA')
+  const phoneOk = (v: string) => /^\+?\d{10,15}$/.test(v.replace(/[\s\-()]/g, ''))
   const valid =
-    filled(form.name) && filled(form.country) && filled(form.whatsapp) && form.startDate !== '' && form.endDate !== ''
+    filled(form.name) && filled(form.country) && phoneOk(form.whatsapp) &&
+    form.startDate !== '' && form.startDate >= todayStr() &&
+    form.endDate !== '' && form.endDate > form.startDate
   const set =
     (key: keyof typeof form) =>
     (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [key]: e.target.value }))
   const err = (bad: boolean, msg: string) =>
     tried && bad ? <p className="text-[12px] mt-1.5" style={{ color: ERR }}>{msg}</p> : null
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    const start = q.get('startDate')
+    const end = q.get('endDate')
+    const journey = q.get('journey')
+    const tier = q.get('tier')
+    const dateOk = (d: string | null) => !!d && /^\d{4}-\d{2}-\d{2}$/.test(d)
+    setForm((f) => {
+      const next = { ...f }
+      if (dateOk(start)) next.startDate = start as string
+      if (dateOk(end)) next.endDate = end as string
+      const key = journey === 'spiritual' && tier ? `spiritual-${tier}` : (journey ?? '')
+      if (PLAN_BY_KEY[key]) next.plan = PLAN_BY_KEY[key]
+      return next
+    })
+  }, [])
   return (
     <div className="bg-[#FFF8E7] text-[#3A2418] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-5 md:px-8 py-10 md:py-12 grid lg:grid-cols-[1.12fr_0.88fr] gap-8 items-start">
@@ -58,7 +90,7 @@ export default function Contact() {
 
           <form
             className="bg-white border border-[#EFE0C6] p-5 sm:p-6 md:p-8 rounded-3xl shadow-sm mt-9 min-w-0"
-            onBlur={() => setTried(true)}
+            noValidate
             onSubmit={(e) => {
               e.preventDefault()
               setTried(true)
@@ -75,14 +107,14 @@ export default function Contact() {
             <div className="grid sm:grid-cols-2 gap-x-5 gap-y-4 mt-6 [&>*]:min-w-0">
               <div><label htmlFor="name" className={labelCls}>Name <span className="text-[#C0392B]">*</span></label><input id="name" name="name" type="text" required autoComplete="name" placeholder="Your full name" value={form.name} onChange={set('name')} className={inputCls} />{err(!filled(form.name), 'Please enter your name')}</div>
               <div><label htmlFor="country" className={labelCls}>Country <span className="text-[#C0392B]">*</span></label><input id="country" name="country" type="text" required autoComplete="country-name" placeholder="Where you are travelling from" value={form.country} onChange={set('country')} className={inputCls} />{err(!filled(form.country), 'Please enter your country')}</div>
-              <div><label htmlFor="whatsapp" className={labelCls}>WhatsApp <span className="text-[#C0392B]">*</span></label><input id="whatsapp" name="whatsapp" type="tel" required autoComplete="tel" placeholder="Include your country code" value={form.whatsapp} onChange={set('whatsapp')} className={inputCls} />{err(!filled(form.whatsapp), 'Please enter your WhatsApp number')}</div>
-              <div><label htmlFor="start-date" className={labelCls}>Travel start date <span className="text-[#C0392B]">*</span></label><input id="start-date" name="startDate" type="date" required value={form.startDate} onChange={set('startDate')} className={inputCls} />{err(form.startDate === '', 'Please choose your travel start date')}</div>
-              <div><label htmlFor="end-date" className={labelCls}>Travel end date <span className="text-[#C0392B]">*</span></label><input id="end-date" name="endDate" type="date" required value={form.endDate} onChange={set('endDate')} className={inputCls} />{err(form.endDate === '', 'Please choose your travel end date')}</div>
+              <div><label htmlFor="whatsapp" className={labelCls}>WhatsApp <span className="text-[#C0392B]">*</span></label><input id="whatsapp" name="whatsapp" type="tel" required autoComplete="tel" placeholder="Include your country code" value={form.whatsapp} onChange={set('whatsapp')} className={inputCls} />{err(!phoneOk(form.whatsapp), filled(form.whatsapp) ? 'Please enter a valid WhatsApp number — digits only, with your country code (for example +91 98765 43210)' : 'Please enter your WhatsApp number')}</div>
+              <div><label htmlFor="start-date" className={labelCls}>Travel start date <span className="text-[#C0392B]">*</span></label><input id="start-date" name="startDate" type="date" required min={todayStr()} value={form.startDate} onChange={set('startDate')} className={inputCls} />{err(form.startDate === '' || form.startDate < todayStr(), form.startDate === '' ? 'Please choose your travel start date' : 'Your travel start date must be today or later')}</div>
+              <div><label htmlFor="end-date" className={labelCls}>Travel end date <span className="text-[#C0392B]">*</span></label><input id="end-date" name="endDate" type="date" required min={todayStr()} value={form.endDate} onChange={set('endDate')} className={inputCls} />{err(form.endDate === '' || (form.startDate !== '' && form.endDate <= form.startDate), form.endDate === '' ? 'Please choose your travel end date' : 'Your travel end date must be after your start date')}</div>
               <div><label htmlFor="travellers" className={labelCls}>Number of travellers <span className="text-[#C0392B]">*</span></label><select id="travellers" name="travellers" value={form.travellers} onChange={set('travellers')} className={inputCls}><option>2 travellers</option><option>1 traveller</option><option>3 travellers</option><option>4+ travellers</option></select></div>
             </div>
-            <div className="mt-4"><label htmlFor="plan" className={labelCls}>Journey <span className="text-[#C0392B]">*</span></label><select id="plan" name="plan" value={form.plan} onChange={set('plan')} className={inputCls}><option>Kashi Discovery — 2 Days, $149 / person</option><option>Kashi Spiritual Experience — 3 Days / 2 Nights, $179 / person</option><option>Sacred Kashi — 4 Days, $229 / person</option><option>Kashi &amp; Sarnath — 5 Days, $299 / person</option><option>Complete Spiritual Journey — 7 Days, $449 / person</option><option>Custom — tell us what you have in mind</option></select><p className="text-xs text-[#6B5543] mt-1.5">Choose a starting point — we can tailor any duration.</p></div>
+            <div className="mt-4"><label htmlFor="plan" className={labelCls}>Journey <span className="text-[#C0392B]">*</span></label><select id="plan" name="plan" value={form.plan} onChange={set('plan')} className={inputCls}><option>Kashi Discovery — 2 Days, $149 / person</option><option>Kashi Spiritual Experience — 3 Days / 2 Nights, $179 / person</option><option>Kashi Spiritual Experience — Standard, 3 Days / 2 Nights, $179 / person</option><option>Kashi Spiritual Experience — Premium, 3 Days / 2 Nights, $279 / person</option><option>Kashi Spiritual Experience — Luxury, 3 Days / 2 Nights, $449 / person</option><option>Sacred Kashi — 4 Days, $229 / person</option><option>Kashi &amp; Sarnath — 5 Days, $299 / person</option><option>Complete Spiritual Journey — 7 Days, $449 / person</option><option>Custom — tell us what you have in mind</option></select><p className="text-xs text-[#6B5543] mt-1.5">Choose a starting point — we can tailor any duration.</p></div>
             <div className="mt-4"><label htmlFor="notes" className={labelCls}>What do you want to feel or see most?</label><textarea id="notes" name="notes" rows={3} placeholder="Tell us what matters to you — sunrise boat, Ganga aarti, old lanes, silks, silence, food, photography..." value={form.notes} onChange={set('notes')} className={inputCls}></textarea><p className="text-xs text-[#6B5543] mt-1 text-right">Optional, but helps us design better</p></div>
-            <button type="submit" disabled={!valid} className={valid ? 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 transition duration-300 hover:brightness-110 text-white py-3.5 rounded-full font-semibold mt-2 shadow-lg' : 'w-full min-h-[48px] inline-flex items-center justify-center gap-2 text-white py-3.5 rounded-full font-semibold mt-2 opacity-50 cursor-not-allowed'} style={{ backgroundColor: GREEN }}>Design My Trip&nbsp;&nbsp;→</button>
+            <button type="submit" className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 transition duration-300 hover:brightness-110 text-white py-3.5 rounded-full font-semibold mt-2 shadow-lg" style={{ backgroundColor: GREEN }}>Design My Trip&nbsp;&nbsp;→</button>
             {sent && (<p className="text-center text-[13px] leading-relaxed mt-3 px-4 py-3 rounded-xl" style={{ backgroundColor: '#EAF3EC', color: GREEN }}>Thank you — opening WhatsApp with your enquiry ready to send. If WhatsApp does not open, call us on +91 91205 95762.</p>)}
             <p className="text-xs text-[#6B5543] text-center mt-3">Your details stay private. We only use them to plan your journey.</p>
           </form>
@@ -122,7 +154,7 @@ export default function Contact() {
 
           <div className="flex flex-wrap items-center gap-3 mt-5 px-1">
             <span className="flex -space-x-2">{['A', 'M', 'S'].map((n) => <span key={n} className="w-9 h-9 rounded-full bg-[#7B1E1E] text-[#FFF3D6] border-2 border-[#FFF8E7] flex items-center justify-center text-xs font-bold">{n}</span>)}</span>
-            <span className="text-xs leading-relaxed text-[#6B5543]"><b className="text-[#3A2418]">Trusted by travellers</b><br />from 20+ countries&nbsp; <span className="text-[#E67E22] tracking-widest">★★★★★</span></span>
+            <span className="text-xs leading-relaxed text-[#6B5543]"><b className="text-[#3A2418]">Trusted by travellers</b><br />from 35+ countries&nbsp; <span className="text-[#E67E22] tracking-widest">★★★★★</span></span>
           </div>
         </div>
       </div>

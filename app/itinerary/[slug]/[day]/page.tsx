@@ -42,11 +42,11 @@ export default async function JourneyDayPage({
       </div>
 
       <section className="max-w-7xl mx-auto px-4 pt-4">
-        <div className="relative h-[540px] sm:h-[440px] rounded-2xl overflow-hidden">
+        <div className="relative min-h-[540px] sm:min-h-[440px] rounded-2xl overflow-hidden flex flex-col justify-end">
           <Image src={day.image} alt={`Day ${day.day}: ${day.title}`} fill className="object-cover" priority />
           <div className="absolute inset-0 bg-black/45"></div>
-          <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-8 text-white max-w-3xl min-w-0">
-            <span className="inline-block border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase leading-relaxed">
+          <div className="relative p-5 sm:p-8 pt-24 text-white max-w-3xl min-w-0">
+            <span className="inline-block max-w-full border border-white/60 px-3 py-1 rounded-full text-[11px] sm:text-xs tracking-widest uppercase leading-relaxed">
               {journey.title} {journey.title2} • Day {day.day} of {journey.daysCount}
             </span>
             <h1 className="text-[32px] sm:text-4xl md:text-5xl font-bold mt-3 leading-tight break-words">Day {day.day}: {day.title}</h1>
